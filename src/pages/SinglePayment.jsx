@@ -191,7 +191,7 @@ export default function SinglePayment() {
 
   const filteredMembers = members.filter((m) => {
     const q = searchMember.trim().toLowerCase();
-    if (q.length < 3) return false;
+    if (q.length < 3) return m.memberId.toLowerCase() === q;
     return m.fullName.toLowerCase().includes(q) || m.memberId.toLowerCase().includes(q);
   });
 
@@ -242,8 +242,8 @@ export default function SinglePayment() {
           </div>
 
           <div className="max-h-56 overflow-y-auto divide-y divide-slate-100 border border-slate-200 rounded-lg">
-            {searchMember.trim().length < 3 ? (
-              <p className="p-4 text-center text-xs text-slate-400">Type at least 3 characters to search members.</p>
+            {!searchMember.trim() ? (
+              <p className="p-4 text-center text-xs text-slate-400">Type at least 3 characters, or enter a short member ID exactly.</p>
             ) : filteredMembers.length === 0 ? (
               <p className="p-4 text-center text-xs text-slate-400">No members match your search.</p>
             ) : null}

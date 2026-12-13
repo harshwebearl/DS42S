@@ -75,6 +75,7 @@ export default function BulkPayment() {
     }
     if (memberSearchQuery) {
       const q = memberSearchQuery.trim().toLowerCase();
+      if (q.length < 3) return m.memberId.toLowerCase() === q;
       const matchName = m.fullName.toLowerCase().includes(q);
       const matchId = m.memberId.toLowerCase().includes(q);
       const matchMobile = (m.mobileNumber || '').includes(q);
@@ -82,7 +83,9 @@ export default function BulkPayment() {
     }
     return true;
   });
-  const canSearchMembers = memberSearchQuery.trim().length >= 3;
+  const normalizedMemberSearch = memberSearchQuery.trim().toLowerCase();
+  const canSearchMembers = normalizedMemberSearch.length >= 3
+    || allMembers.some((m) => m.memberId.toLowerCase() === normalizedMemberSearch);
 
   const getSelectedDueTotal = (row, selectedDueIds = row.selectedDueIds, waivedDueIds = row.waivedDueIds) =>
     row.dues
@@ -568,7 +571,7 @@ export default function BulkPayment() {
 
           <div className="max-h-80 overflow-y-auto divide-y divide-slate-100 border border-slate-200 rounded-lg">
             {!canSearchMembers ? (
-              <p className="p-4 text-center text-xs text-slate-400">Type at least 3 characters to search members.</p>
+              <p className="p-4 text-center text-xs text-slate-400">Type at least 3 characters, or enter a short member ID exactly.</p>
             ) : availableMembers.length === 0 ? (
               <p className="p-4 text-center text-xs text-slate-400">No more members match your search.</p>
             ) : null}

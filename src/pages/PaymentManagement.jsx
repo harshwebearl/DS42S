@@ -66,21 +66,30 @@ export default function PaymentManagement() {
     ).slice(0, 20);
   }, [memberSearch, members]);
 
+  const fetchMemberDues = async (memberId) => {
+    const response = await api.get(`/installments/member/${memberId}/dues`);
+    return response.data.dues || [];
+  };
+
   const openEdit = async (transactionId) => {
     setError('');
     try {
       const response = await api.get(`/payments/${transactionId}`);
       const transaction = response.data.transaction;
-      const allocations = (response.data.allocations || []).map((allocation) => ({
-        memberId: allocation.memberId || allocation.member?.id,
-        memberName: allocation.member
-          ? `${allocation.member.memberId} — ${allocation.member.fullName}`
-          : '',
-        amountRupees: String(allocation.amountRupees),
-        selectedDueIds: allocation.selectedDueIds || [],
-        waivedDueIds: allocation.waivedDueIds || [],
-        waivePenalty: allocation.waivePenalty,
-        notes: allocation.notes || ''
+      const allocations = await Promise.all((response.data.allocations || []).map(async (allocation) => {
+        const memberId = allocation.memberId || allocation.member?.id;
+        return {
+          memberId,
+          memberName: allocation.member
+            ? `${allocation.member.memberId} — ${allocation.member.fullName}`
+            : '',
+          amountRupees: String(allocation.amountRupees),
+          selectedDueIds: allocation.selectedDueIds || [],
+          waivedDueIds: allocation.waivedDueIds || [],
+          waivePenalty: allocation.waivePenalty,
+          notes: allocation.notes || '',
+          dues: await fetchMemberDues(memberId)
+        };
       }));
       setForm({
         _id: transaction._id,
@@ -144,7 +153,8 @@ export default function PaymentManagement() {
     }));
   };
 
-  const selectAllocationMember = (index, member) => {
+  const selectAllocationMember = async (index, member) => {
+    setError('');
     setForm((current) => ({
       ...current,
       allocations: current.allocations.map((allocation, rowIndex) =>
@@ -155,32 +165,67 @@ export default function PaymentManagement() {
               memberName: `${member.memberId} — ${member.fullName}`,
               selectedDueIds: [],
               waivedDueIds: [],
-              waivePenalty: false
+              waivePenalty: false,
+              dues: [],
+              duesLoading: true,
+              duesLoadError: ''
             }
           : allocation
       )
     }));
+    try {
+      const dues = await fetchMemberDues(member._id);
+      setForm((current) => ({
+        ...current,
+        allocations: current.allocations.map((allocation, rowIndex) =>
+          rowIndex === index && allocation.memberId === member._id
+            ? { ...allocation, dues, duesLoading: false, duesLoadError: '' }
+            : allocation
+        )
+      }));
+    } catch (requestError) {
+      const message = requestError.response?.data?.message || `Could not load installments for ${member.fullName}.`;
+      setError(message);
+      setForm((current) => ({
+        ...current,
+        allocations: current.allocations.map((allocation, rowIndex) =>
+          rowIndex === index && allocation.memberId === member._id
+            ? { ...allocation, duesLoading: false, duesLoadError: message }
+            : allocation
+        )
+      }));
+    }
     setMemberSearch('');
   };
 
-  const addAllocation = (member) => {
+  const addAllocation = async (member) => {
     if (form.allocations.some((allocation) => allocation.memberId === member._id)) return;
-    setForm((current) => ({
-      ...current,
-      allocations: [
-        ...current.allocations,
-        {
-          memberId: member._id,
-          memberName: `${member.memberId} — ${member.fullName}`,
-          amountRupees: '',
-          selectedDueIds: [],
-          waivedDueIds: [],
-          waivePenalty: false,
-          notes: ''
-        }
-      ]
-    }));
-    setMemberSearch('');
+    setError('');
+    try {
+      const dues = await fetchMemberDues(member._id);
+      setForm((current) => {
+        if (current.allocations.some((allocation) => allocation.memberId === member._id)) return current;
+        return {
+          ...current,
+          allocations: [
+            ...current.allocations,
+            {
+              memberId: member._id,
+              memberName: `${member.memberId} — ${member.fullName}`,
+              amountRupees: '',
+              selectedDueIds: [],
+              waivedDueIds: [],
+              waivePenalty: false,
+              notes: '',
+              dues
+            }
+          ]
+        };
+      });
+      setMemberSearch('');
+    } catch (requestError) {
+      setError(requestError.response?.data?.message || `Could not load installments for ${member.fullName}.`);
+    }
   };
 
   const handleSave = async (event) => {
@@ -247,6 +292,9 @@ export default function PaymentManagement() {
     (total, allocation) => total + (Number(allocation.amountRupees) || 0),
     0
   ) || 0;
+  const missingDueSelection = Boolean(form?.allocations.some(
+    (allocation) => allocation.dues.length > 0 && allocation.selectedDueIds.length === 0
+  ));
 
   return (
     <div className="space-y-6">
@@ -486,9 +534,74 @@ export default function PaymentManagement() {
                 Allocations total: ₹{allocationTotal.toFixed(2)}
               </p>
             </div>
+            <div className="space-y-3">
+              <p className="font-bold text-slate-700">
+                Installments to apply this payment to
+              </p>
+              <p className="text-[11px] text-slate-500">
+                Uncheck an incorrectly paid installment and select the correct unpaid installment. A paid installment can only remain selected if this payment currently covers it.
+              </p>
+              {form.allocations.map((allocation, allocationIndex) => (
+                <div key={`${allocation.memberId}-dues`} className="rounded-lg border border-slate-200 p-3">
+                  <p className="mb-2 font-semibold">{allocation.memberName || 'Select a member first'}</p>
+                  {!allocation.memberId ? (
+                    <p className="text-[11px] text-slate-400">Choose a member to load installments.</p>
+                  ) : allocation.duesLoading ? (
+                    <p className="text-[11px] text-slate-400">Loading installments...</p>
+                  ) : allocation.duesLoadError ? (
+                    <p className="text-[11px] text-rose-600">{allocation.duesLoadError}</p>
+                  ) : allocation.dues.length === 0 ? (
+                    <p className="text-[11px] text-slate-400">No installments found for this member.</p>
+                  ) : (
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      {allocation.dues.map((due) => {
+                        const dueId = String(due._id);
+                        const selected = allocation.selectedDueIds.includes(dueId);
+                        const dueStatus = due.displayStatus || due.status;
+                        const unavailablePaidDue = dueStatus === 'PAID' && !selected;
+                        const installmentLabel = due.installmentId?.installmentTitle
+                          || due.installmentId?.installmentId
+                          || due.dueId;
+                        return (
+                          <label
+                            key={dueId}
+                            className={`flex items-start gap-2 rounded border p-2 text-[11px] ${
+                              unavailablePaidDue ? 'cursor-not-allowed bg-slate-50 text-slate-400' : 'cursor-pointer'
+                            }`}
+                          >
+                            <input
+                              type="checkbox"
+                              checked={selected}
+                              disabled={unavailablePaidDue}
+                              onChange={(event) => {
+                                const nextSelectedDueIds = event.target.checked
+                                  ? [...allocation.selectedDueIds, dueId]
+                                  : allocation.selectedDueIds.filter((id) => id !== dueId);
+                                setAllocationValue(allocationIndex, 'selectedDueIds', nextSelectedDueIds);
+                              }}
+                              className="mt-0.5"
+                            />
+                            <span>
+                              <strong>{installmentLabel}</strong>
+                              {' · '}{dueStatus}
+                              {' · Outstanding ₹'}{Number(due.outstandingRupees || 0).toFixed(2)}
+                            </span>
+                          </label>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              ))}
+              {missingDueSelection && (
+                <p className="text-[11px] font-semibold text-rose-600">
+                  Select at least one installment for each member with dues before saving. This prevents the payment from being automatically applied to a different installment.
+                </p>
+              )}
+            </div>
             <div className="flex justify-end gap-2 border-t pt-3">
               <button type="button" disabled={saving} onClick={() => setEditing(false)} className="rounded-lg border px-4 py-2 font-semibold">Cancel</button>
-              <button type="submit" disabled={saving} className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 font-bold text-white disabled:opacity-50">
+              <button type="submit" disabled={saving || missingDueSelection || form.allocations.some((allocation) => allocation.duesLoading || allocation.duesLoadError)} className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 font-bold text-white disabled:opacity-50">
                 <Save className="h-4 w-4" /> {saving ? 'Saving...' : 'Save Changes'}
               </button>
             </div>
