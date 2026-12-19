@@ -13,7 +13,7 @@ export default function Header({ onMenuClick }) {
   };
 
   return (
-    <header className="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-2xs">
+    <header className="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-2xs no-print">
       <div className="flex items-center justify-between px-4 lg:px-8 py-3">
         {/* Left: Mobile hamburger & Title */}
         <div className="flex items-center gap-3">
