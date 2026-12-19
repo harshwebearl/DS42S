@@ -36,8 +36,10 @@ import MobileInput from '../components/common/MobileInput';
 import PanInput from '../components/common/PanInput';
 import { isValidOptionalMobile, MOBILE_VALIDATION_ERROR } from '../utils/mobileValidation';
 import { isValidOptionalPan, PAN_VALIDATION_ERROR } from '../utils/panValidation';
+import { useDialog } from '../context/DialogContext';
 
 export default function Members() {
+  const { showAlert, showConfirm } = useDialog();
   const [members, setMembers] = useState([]);
   const [villages, setVillages] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -303,7 +305,13 @@ export default function Members() {
   };
 
   const handleDeleteMember = async (m) => {
-    if (window.confirm(`Are you sure you want to permanently delete member ${m.memberId} (${m.fullName})?`)) {
+    const confirmed = await showConfirm({
+      title: 'Delete Member',
+      message: `Are you sure you want to permanently delete member ${m.memberId} (${m.fullName})?`,
+      variant: 'danger',
+      confirmText: 'Delete'
+    });
+    if (confirmed) {
       try {
         await api.delete(`/members/${m._id}`);
         // If this was the last member on this page and we are past page 1, go to previous page
@@ -314,7 +322,11 @@ export default function Members() {
           await fetchMembers(targetPage);
         }
       } catch (err) {
-        alert(err.response?.data?.message || 'Cannot delete member.');
+        await showAlert({
+          title: 'Delete Failed',
+          message: err.response?.data?.message || 'Cannot delete member.',
+          variant: 'danger'
+        });
       }
     }
   };

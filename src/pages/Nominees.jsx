@@ -8,8 +8,10 @@ import MobileInput from '../components/common/MobileInput';
 import PanInput from '../components/common/PanInput';
 import { isValidOptionalMobile, MOBILE_VALIDATION_ERROR } from '../utils/mobileValidation';
 import { isValidOptionalPan, PAN_VALIDATION_ERROR } from '../utils/panValidation';
+import { useDialog } from '../context/DialogContext';
 
 export default function Nominees() {
+  const { showAlert } = useDialog();
   const [members, setMembers] = useState([]);
   const [selectedMemberId, setSelectedMemberId] = useState('');
   const [memberSearch, setMemberSearch] = useState('');
@@ -120,7 +122,11 @@ export default function Nominees() {
       await api.patch(`/nominees/${id}/toggle-status`);
       fetchNominees();
     } catch (err) {
-      alert(err.response?.data?.message || 'Error updating status');
+      await showAlert({
+        title: 'Update Failed',
+        message: err.response?.data?.message || 'Error updating status',
+        variant: 'danger'
+      });
     }
   };
 

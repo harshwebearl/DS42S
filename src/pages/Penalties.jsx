@@ -4,8 +4,10 @@ import { fetchAllMembers } from '../utils/memberApi';
 import { AlertTriangle, Plus, ShieldCheck, UserX, AlertCircle, CheckCircle2, Edit, Trash2, Power, HelpCircle } from 'lucide-react';
 import Modal from '../components/common/Modal';
 import Badge from '../components/common/Badge';
+import { useDialog } from '../context/DialogContext';
 
 export default function Penalties() {
+  const { showAlert } = useDialog();
   const [penaltyMasters, setPenaltyMasters] = useState([]);
   const [members, setMembers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -156,7 +158,11 @@ export default function Penalties() {
       setFeedbackMsg(res.data.message || 'Rule status updated');
       await fetchPenaltyMasters();
     } catch (err) {
-      alert(err.response?.data?.message || 'Error updating status');
+      await showAlert({
+        title: 'Update Failed',
+        message: err.response?.data?.message || 'Error updating status',
+        variant: 'danger'
+      });
     }
   };
 
@@ -171,7 +177,11 @@ export default function Penalties() {
       setDeletingRule(null);
       await fetchPenaltyMasters();
     } catch (err) {
-      alert(err.response?.data?.message || 'Error deleting penalty rule');
+      await showAlert({
+        title: 'Delete Failed',
+        message: err.response?.data?.message || 'Error deleting penalty rule',
+        variant: 'danger'
+      });
     } finally {
       setSubmitting(false);
     }

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useDialog } from '../context/DialogContext';
 import {
   Shield,
   ShieldCheck,
@@ -22,6 +23,7 @@ import {
 import api from '../api/axiosClient';
 
 export default function Login() {
+  const { showAlert } = useDialog();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -83,7 +85,11 @@ export default function Login() {
         resetCode,
         newPassword
       });
-      alert(res.data.message);
+      await showAlert({
+        title: 'Password Updated',
+        message: res.data.message || 'Your password has been reset successfully.',
+        variant: 'success'
+      });
       setShowForgot(false);
       setStep(1);
       setGeneratedCode('');

@@ -24,8 +24,10 @@ import MobileInput from '../components/common/MobileInput';
 import { isValidOptionalMobile, MOBILE_VALIDATION_ERROR } from '../utils/mobileValidation';
 import BulkPaymentReceipt from '../components/receipts/BulkPaymentReceipt';
 import Badge from '../components/common/Badge';
+import { useDialog } from '../context/DialogContext';
 
 export default function BulkPayment() {
+  const { showAlert } = useDialog();
   const [allMembers, setAllMembers] = useState([]);
   const [villages, setVillages] = useState([]);
   const [activeInstallments, setActiveInstallments] = useState([]);
@@ -201,7 +203,11 @@ export default function BulkPayment() {
   // Apply selected installments to all added members in one click
   const handleApplyInstallmentToAll = () => {
     if (bulkInstallmentsToApply.length === 0) {
-      alert('Please choose at least one installment first.');
+      showAlert({
+        title: 'Select Installment',
+        message: 'Please choose at least one installment first.',
+        variant: 'warning'
+      });
       return;
     }
 
@@ -243,13 +249,21 @@ export default function BulkPayment() {
   const handleEqualSplit = () => {
     const count = allocatedRows.length;
     if (count === 0) {
-      alert('Please add at least one member first.');
+      showAlert({
+        title: 'No Members Added',
+        message: 'Please add at least one member first.',
+        variant: 'warning'
+      });
       return;
     }
 
     const total = parseFloat(totalAmountRupees);
     if (isNaN(total) || total <= 0) {
-      alert('Please enter a valid Total Payment Amount greater than zero.');
+      showAlert({
+        title: 'Invalid Amount',
+        message: 'Please enter a valid Total Payment Amount greater than zero.',
+        variant: 'warning'
+      });
       return;
     }
 

@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { DialogProvider } from './context/DialogContext';
 
 // Layout
 import AppLayout from './components/layout/AppLayout';
@@ -47,41 +48,43 @@ function ProtectedRoute({ children }) {
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/login" element={<Login />} />
+      <DialogProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/login" element={<Login />} />
 
-          <Route
-            path="/"
-            element={
-              <ProtectedRoute>
-                <AppLayout />
-              </ProtectedRoute>
-            }
-          >
-            <Route index element={<Dashboard />} />
-            <Route path="villages" element={<Villages />} />
-            <Route path="members" element={<Members />} />
-            <Route path="nominees" element={<Nominees />} />
-            <Route path="financial-years" element={<FinancialYears />} />
-            <Route path="installments" element={<Installments />} />
-            <Route path="penalties" element={<Penalties />} />
-            <Route path="single-payment" element={<SinglePayment />} />
-            <Route path="bulk-payment" element={<BulkPayment />} />
-            <Route path="cheque-clearance" element={<ChequeClearance />} />
-            <Route path="payments" element={<PaymentManagement />} />
-            <Route path="group-payment-receipts" element={<GroupPaymentReceipts />} />
-            <Route path="member-ledger" element={<MemberLedger />} />
-            <Route path="death-claims" element={<DeathClaims />} />
-            <Route path="claim-cheques" element={<ClaimCheques />} />
-            <Route path="reports" element={<Reports />} />
-            <Route path="users" element={<UserManagement />} />
-            <Route path="settings" element={<Settings />} />
-          </Route>
+            <Route
+              path="/"
+              element={
+                <ProtectedRoute>
+                  <AppLayout />
+                </ProtectedRoute>
+              }
+            >
+              <Route index element={<Dashboard />} />
+              <Route path="villages" element={<Villages />} />
+              <Route path="members" element={<Members />} />
+              <Route path="nominees" element={<Nominees />} />
+              <Route path="financial-years" element={<FinancialYears />} />
+              <Route path="installments" element={<Installments />} />
+              <Route path="penalties" element={<Penalties />} />
+              <Route path="single-payment" element={<SinglePayment />} />
+              <Route path="bulk-payment" element={<BulkPayment />} />
+              <Route path="cheque-clearance" element={<ChequeClearance />} />
+              <Route path="payments" element={<PaymentManagement />} />
+              <Route path="group-payment-receipts" element={<GroupPaymentReceipts />} />
+              <Route path="member-ledger" element={<MemberLedger />} />
+              <Route path="death-claims" element={<DeathClaims />} />
+              <Route path="claim-cheques" element={<ClaimCheques />} />
+              <Route path="reports" element={<Reports />} />
+              <Route path="users" element={<UserManagement />} />
+              <Route path="settings" element={<Settings />} />
+            </Route>
 
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </BrowserRouter>
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </BrowserRouter>
+      </DialogProvider>
     </AuthProvider>
   );
 }

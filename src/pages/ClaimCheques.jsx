@@ -15,8 +15,10 @@ import Modal from '../components/common/Modal';
 import Badge from '../components/common/Badge';
 import MobileInput from '../components/common/MobileInput';
 import { isValidOptionalMobile, MOBILE_VALIDATION_ERROR } from '../utils/mobileValidation';
+import { useDialog } from '../context/DialogContext';
 
 export default function ClaimCheques() {
+  const { showAlert } = useDialog();
   const [claimCheques, setClaimCheques] = useState([]);
   const [approvedClaims, setApprovedClaims] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -158,7 +160,11 @@ export default function ClaimCheques() {
       setClearanceModalCheque(null);
       fetchClaimCheques();
     } catch (err) {
-      alert(err.response?.data?.message || 'Error clearing cheque');
+      await showAlert({
+        title: 'Clearance Failed',
+        message: err.response?.data?.message || 'Error clearing cheque',
+        variant: 'danger'
+      });
     } finally {
       setSubmitting(false);
     }

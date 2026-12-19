@@ -24,9 +24,11 @@ import Modal from '../components/common/Modal';
 import Badge from '../components/common/Badge';
 import MobileInput from '../components/common/MobileInput';
 import { isValidOptionalMobile, MOBILE_VALIDATION_ERROR } from '../utils/mobileValidation';
+import { useDialog } from '../context/DialogContext';
 
 export default function UserManagement() {
   const { director: currentDirector } = useAuth();
+  const { showAlert } = useDialog();
 
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -184,7 +186,11 @@ export default function UserManagement() {
   // Toggle Active Status
   const handleToggleStatus = async (user) => {
     if (user._id === currentDirector?._id || user._id === currentDirector?.id) {
-      alert('You cannot deactivate your own logged-in Director account.');
+      await showAlert({
+        title: 'Action Not Allowed',
+        message: 'You cannot deactivate your own logged-in Director account.',
+        variant: 'warning'
+      });
       return;
     }
 
@@ -193,7 +199,11 @@ export default function UserManagement() {
       setFeedbackMsg(res.data.message || 'Status updated');
       await fetchUsers();
     } catch (err) {
-      alert(err.response?.data?.message || 'Error updating status');
+      await showAlert({
+        title: 'Update Failed',
+        message: err.response?.data?.message || 'Error updating status',
+        variant: 'danger'
+      });
     }
   };
 
@@ -239,7 +249,11 @@ export default function UserManagement() {
   // Open Delete Modal
   const handleOpenDelete = (user) => {
     if (user._id === currentDirector?._id || user._id === currentDirector?.id) {
-      alert('You cannot delete your own logged-in Director account.');
+      showAlert({
+        title: 'Action Not Allowed',
+        message: 'You cannot delete your own logged-in Director account.',
+        variant: 'warning'
+      });
       return;
     }
     setUserToDelete(user);
@@ -257,7 +271,11 @@ export default function UserManagement() {
       setUserToDelete(null);
       await fetchUsers();
     } catch (err) {
-      alert(err.response?.data?.message || 'Error deleting director');
+      await showAlert({
+        title: 'Delete Failed',
+        message: err.response?.data?.message || 'Error deleting director',
+        variant: 'danger'
+      });
     } finally {
       setSubmitting(false);
     }

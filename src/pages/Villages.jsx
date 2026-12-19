@@ -22,9 +22,11 @@ import {
 } from 'lucide-react';
 import Modal from '../components/common/Modal';
 import Badge from '../components/common/Badge';
+import { useDialog } from '../context/DialogContext';
 
 export default function Villages() {
   const navigate = useNavigate();
+  const { showAlert, showConfirm } = useDialog();
   const [villages, setVillages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -116,7 +118,13 @@ export default function Villages() {
   const handleBulkStatus = async (targetStatus) => {
     if (selectedIds.length === 0) return;
     const actionLabel = targetStatus === 'ACTIVE' ? 'ACTIVE' : 'INACTIVE';
-    if (!window.confirm(`Are you sure you want to set ${selectedIds.length} selected village(s) to ${actionLabel}?`)) {
+    const confirmed = await showConfirm({
+      title: 'Update Village Status',
+      message: `Are you sure you want to set ${selectedIds.length} selected village(s) to ${actionLabel}?`,
+      variant: 'warning',
+      confirmText: 'Confirm'
+    });
+    if (!confirmed) {
       return;
     }
 
@@ -152,7 +160,13 @@ export default function Villages() {
       confirmPrompt += `\n\nNote: ${busyVillages.length} village(s) have registered members and will not be deleted. Remaining empty villages will be deleted.`;
     }
 
-    if (!window.confirm(confirmPrompt)) {
+    const confirmed = await showConfirm({
+      title: 'Delete Selected Villages',
+      message: confirmPrompt,
+      variant: 'danger',
+      confirmText: 'Delete'
+    });
+    if (!confirmed) {
       return;
     }
 
@@ -240,16 +254,30 @@ export default function Villages() {
       setFeedbackMsg({ type: 'success', text: `Village status changed to ${updated?.status || 'updated'}.` });
       await fetchVillages();
     } catch (err) {
-      alert(err.response?.data?.message || 'Failed to toggle status');
+      await showAlert({
+        title: 'Update Failed',
+        message: err.response?.data?.message || 'Failed to toggle status',
+        variant: 'danger'
+      });
     }
   };
 
   const handleDelete = async (v) => {
     if (v.memberCount > 0) {
-      alert(`Cannot delete "${v.name}". It is linked to ${v.memberCount} member(s). You may deactivate it instead.`);
+      await showAlert({
+        title: 'Cannot Delete Village',
+        message: `Cannot delete "${v.name}". It is linked to ${v.memberCount} member(s). You may deactivate it instead.`,
+        variant: 'warning'
+      });
       return;
     }
-    if (window.confirm(`Are you sure you want to delete "${v.name}"?`)) {
+    const confirmed = await showConfirm({
+      title: 'Delete Village',
+      message: `Are you sure you want to delete "${v.name}"?`,
+      variant: 'danger',
+      confirmText: 'Delete'
+    });
+    if (confirmed) {
       try {
         await api.delete(`/villages/${v._id}`);
         setVillages(prev => prev.filter(item => item._id !== v._id));
@@ -257,7 +285,11 @@ export default function Villages() {
         setFeedbackMsg({ type: 'success', text: `Village "${v.name}" deleted successfully.` });
         await fetchVillages();
       } catch (err) {
-        alert(err.response?.data?.message || 'Error deleting village');
+        await showAlert({
+          title: 'Delete Failed',
+          message: err.response?.data?.message || 'Error deleting village',
+          variant: 'danger'
+        });
       }
     }
   };

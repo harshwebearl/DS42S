@@ -16,8 +16,10 @@ import {
 } from 'lucide-react';
 import Modal from '../components/common/Modal';
 import Badge from '../components/common/Badge';
+import { useDialog } from '../context/DialogContext';
 
 export default function Installments() {
+  const { showAlert, showConfirm } = useDialog();
   const [years, setYears] = useState([]);
   const [selectedYearId, setSelectedYearId] = useState('');
   const [installments, setInstallments] = useState([]);
@@ -132,7 +134,13 @@ export default function Installments() {
 
   // Delete Installment
   const handleDeleteInstallment = async (inst) => {
-    if (!window.confirm(`Are you sure you want to permanently delete "${inst.installmentTitle}"?`)) {
+    const confirmed = await showConfirm({
+      title: 'Delete Installment',
+      message: `Are you sure you want to permanently delete "${inst.installmentTitle}"?`,
+      variant: 'danger',
+      confirmText: 'Delete'
+    });
+    if (!confirmed) {
       return;
     }
     try {
@@ -144,7 +152,11 @@ export default function Installments() {
       });
       await fetchInstallments();
     } catch (err) {
-      alert(err.response?.data?.message || 'Error deleting installment');
+      await showAlert({
+        title: 'Delete Failed',
+        message: err.response?.data?.message || 'Error deleting installment',
+        variant: 'danger'
+      });
     }
   };
 
@@ -153,7 +165,13 @@ export default function Installments() {
     if (generationLock.current) return;
     generationLock.current = true;
 
-    if (!window.confirm(`Generate installment dues of ${inst.formattedAmount} for all eligible members for "${inst.installmentTitle}"? This will post official due records to member ledgers.`)) {
+    const confirmed = await showConfirm({
+      title: 'Generate Member Dues',
+      message: `Generate installment dues of ${inst.formattedAmount} for all eligible members for "${inst.installmentTitle}"? This will post official due records to member ledgers.`,
+      variant: 'warning',
+      confirmText: 'Generate Dues'
+    });
+    if (!confirmed) {
       generationLock.current = false;
       return;
     }
@@ -165,7 +183,11 @@ export default function Installments() {
       setGeneratedInstallmentIds((prev) => [...new Set([...prev, inst._id])]);
       await fetchInstallments();
     } catch (err) {
-      alert(err.response?.data?.message || 'Error generating dues');
+      await showAlert({
+        title: 'Generation Failed',
+        message: err.response?.data?.message || 'Error generating dues',
+        variant: 'danger'
+      });
     } finally {
       generationLock.current = false;
       setGeneratingId(null);
