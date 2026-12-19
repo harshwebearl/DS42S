@@ -4,6 +4,18 @@
   body {
     @apply bg-slate-50 text-slate-900 font-sans antialiased;
   }
+
+  /* Hide native number input up/down spinner arrows across browsers */
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
 }
 
 @media print {
