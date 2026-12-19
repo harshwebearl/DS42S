@@ -33,7 +33,9 @@ import Badge from '../components/common/Badge';
 import Pagination from '../components/common/Pagination';
 import ExcelImportModal from '../components/members/ExcelImportModal';
 import MobileInput from '../components/common/MobileInput';
+import PanInput from '../components/common/PanInput';
 import { isValidOptionalMobile, MOBILE_VALIDATION_ERROR } from '../utils/mobileValidation';
+import { isValidOptionalPan, PAN_VALIDATION_ERROR } from '../utils/panValidation';
 
 export default function Members() {
   const [members, setMembers] = useState([]);
@@ -263,6 +265,10 @@ export default function Members() {
     setFormError('');
     if (!isValidOptionalMobile(formData.mobileNumber)) {
       setFormError(MOBILE_VALIDATION_ERROR);
+      return;
+    }
+    if (!isValidOptionalPan(formData.panCard)) {
+      setFormError(PAN_VALIDATION_ERROR);
       return;
     }
     setSubmitting(true);
@@ -909,13 +915,9 @@ export default function Members() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block font-bold text-slate-700 mb-1">PAN Card Number</label>
-              <input
-                type="text"
-                maxLength={10}
+              <PanInput
                 value={formData.panCard}
-                onChange={(e) => setFormData({ ...formData, panCard: e.target.value.toUpperCase() })}
-                placeholder="ABCDE1234F"
-                className="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono uppercase"
+                onValueChange={(panCard) => setFormData({ ...formData, panCard })}
               />
             </div>
 

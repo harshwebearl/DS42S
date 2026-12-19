@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import Modal from '../common/Modal';
 import { isValidOptionalMobile } from '../../utils/mobileValidation';
+import { isValidOptionalPan } from '../../utils/panValidation';
 
 const SYSTEM_FIELDS = [
   { key: 'fullName', label: 'Full Name', required: true, aliases: ['name', 'fullname', 'full name', 'member name', 'sabhyanu naam', 'naam'] },
@@ -218,7 +219,11 @@ export default function ExcelImportModal({ isOpen, onClose, onImportSuccess }) {
     onClose();
   };
 
-  const mappedRowsPreview = getMappedRows().slice(0, 5);
+  const allMappedRows = step === 3 ? getMappedRows() : [];
+  const mappedRowsPreview = allMappedRows.slice(0, 5);
+  const invalidPanCount = allMappedRows.filter(
+    (row) => row.panCard !== undefined && row.panCard !== null && String(row.panCard).trim() !== '' && !isValidOptionalPan(row.panCard)
+  ).length;
 
   return (
     <Modal
@@ -428,6 +433,15 @@ export default function ExcelImportModal({ isOpen, onClose, onImportSuccess }) {
                 </p>
               </div>
             </div>
+
+            {invalidPanCount > 0 && (
+              <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-800 flex items-center gap-2 text-[11px]">
+                <AlertCircle className="h-4 w-4 shrink-0 text-amber-600" />
+                <span>
+                  {invalidPanCount} row(s) have a PAN Card value that does not match standard format (e.g. ABCDE1234F). Import is still allowed.
+                </span>
+              </div>
+            )}
 
             {/* Preview Table */}
             <div className="overflow-x-auto border border-slate-200 rounded-xl">
