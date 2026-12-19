@@ -234,7 +234,7 @@ export default function ExcelImportModal({ isOpen, onClose, onImportSuccess }) {
             <span className={`w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs ${
               step === 1 ? 'bg-indigo-600 text-white' : 'bg-emerald-600 text-white'
             }`}>
-              {step > 1 ? '✓' : '1'}
+              {step > 1 ? <Check className="h-3.5 w-3.5" /> : '1'}
             </span>
             <span className={step === 1 ? 'font-bold text-slate-900' : 'text-slate-500'}>Upload File</span>
           </div>
@@ -244,7 +244,7 @@ export default function ExcelImportModal({ isOpen, onClose, onImportSuccess }) {
             <span className={`w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs ${
               step === 2 ? 'bg-indigo-600 text-white' : step > 2 ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'
             }`}>
-              {step > 2 ? '✓' : '2'}
+              {step > 2 ? <Check className="h-3.5 w-3.5" /> : '2'}
             </span>
             <span className={step === 2 ? 'font-bold text-slate-900' : 'text-slate-500'}>Column Mapping</span>
           </div>

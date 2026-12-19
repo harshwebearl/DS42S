@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import api from '../api/axiosClient';
 import { fetchAllMembers } from '../utils/memberApi';
-import { CreditCard, Search, CheckCircle2, AlertCircle, Printer, RefreshCw, CheckSquare, Square, ShieldOff } from 'lucide-react';
+import { CreditCard, Search, CheckCircle2, AlertCircle, AlertTriangle, Check, Printer, RefreshCw, CheckSquare, Square, ShieldOff } from 'lucide-react';
 import Modal from '../components/common/Modal';
 import IfscInput from '../components/common/IfscInput';
 import MobileInput from '../components/common/MobileInput';
@@ -291,8 +291,9 @@ export default function SinglePayment() {
                   <span>Loading installments...</span>
                 </div>
               ) : memberDues.length === 0 ? (
-                <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-800 font-medium">
-                  ✓ No unpaid installments recorded for this member.
+                <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-800 font-medium flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                  <span>No unpaid installments recorded for this member.</span>
                 </div>
               ) : (
                 <div className="space-y-2">
@@ -313,7 +314,12 @@ export default function SinglePayment() {
                               }`}
                             >
                               {memberDues.filter(d => d.isThreeMonthsOverdue).every(d => waivedDueIds.includes(d._id))
-                                ? '✓ All Penalties Waived'
+                                ? (
+                                  <span className="inline-flex items-center gap-1">
+                                    <Check className="h-3.5 w-3.5 shrink-0" />
+                                    <span>All Penalties Waived</span>
+                                  </span>
+                                )
                                 : 'Waive All Penalties (દંડ ના લેવો)'}
                             </button>
                             <span>•</span>
@@ -380,7 +386,10 @@ export default function SinglePayment() {
                               {isThreeMonths ? (
                                 <div className="space-y-1">
                                   <p className="text-[11px] text-rose-700 font-bold flex items-center gap-1.5 flex-wrap">
-                                    <span>⚠️ Due Date: {new Date(d.dueDate).toLocaleDateString()}</span>
+                                    <span className="inline-flex items-center gap-1">
+                                      <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+                                      <span>Due Date: {new Date(d.dueDate).toLocaleDateString()}</span>
+                                    </span>
                                     <span className="bg-rose-100 text-rose-800 px-1.5 py-0.5 rounded text-[10px] font-extrabold uppercase">
                                       &gt; 3 Mo Overdue
                                     </span>
@@ -399,7 +408,16 @@ export default function SinglePayment() {
                                         onChange={() => handleToggleWaiveDue(d._id)}
                                         className="h-3.5 w-3.5 text-emerald-600 rounded focus:ring-emerald-500 border-slate-300 cursor-pointer"
                                       />
-                                      <span>{isWaived ? '✓ દંડ માફ છે (Penalty Waived)' : 'દંડ ના લેવો (Waive Penalty)'}</span>
+                                      <span className="inline-flex items-center gap-1">
+                                        {isWaived ? (
+                                          <>
+                                            <Check className="h-3 w-3 shrink-0" />
+                                            <span>દંડ માફ છે (Penalty Waived)</span>
+                                          </>
+                                        ) : (
+                                          'દંડ ના લેવો (Waive Penalty)'
+                                        )}
+                                      </span>
                                     </label>
 
                                     {!isWaived ? (
@@ -415,7 +433,10 @@ export default function SinglePayment() {
                                 </div>
                               ) : isDuePassed ? (
                                 <p className="text-[11px] text-amber-700 font-semibold">
-                                  <span>⚠️ Due Date Passed: {new Date(d.dueDate).toLocaleDateString()}</span>
+                                  <span className="inline-flex items-center gap-1">
+                                    <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+                                    <span>Due Date Passed: {new Date(d.dueDate).toLocaleDateString()}</span>
+                                  </span>
                                   <span className="text-[10px] text-slate-400 block font-normal">Within 3 months (Grace period - No penalty yet)</span>
                                 </p>
                               ) : (
@@ -724,7 +745,10 @@ export default function SinglePayment() {
                   <span>Processing Payment...</span>
                 </>
               ) : selectedDueIds.length === 0 ? (
-                <span>⚠️ Please Select Installment(s) to Collect Payment</span>
+                <>
+                  <AlertTriangle className="h-4 w-4 shrink-0" />
+                  <span>Please Select Installment(s) to Collect Payment</span>
+                </>
               ) : (
                 <span>
                   Collect ₹{Number(amountRupees || 0).toFixed(2)} & Issue Receipt ({selectedDueIds.length} Installment{selectedDueIds.length > 1 ? 's' : ''})

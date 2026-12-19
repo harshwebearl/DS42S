@@ -15,7 +15,8 @@ import {
   ArrowRight,
   Layers,
   ShieldAlert,
-  ShieldCheck
+  ShieldCheck,
+  AlertTriangle
 } from 'lucide-react';
 import Modal from '../components/common/Modal';
 import IfscInput from '../components/common/IfscInput';
@@ -902,7 +903,10 @@ export default function BulkPayment() {
                   <span>Post Master Payment & Allocate ₹{totalReceived.toFixed(2)} to {allocatedRows.length} Members</span>
                 </>
               ) : (
-                <span>⚠️ Balance Must Equal Payment Amount (Diff: ₹{remainingUnallocated.toFixed(2)})</span>
+                <>
+                  <AlertTriangle className="h-4 w-4 shrink-0" />
+                  <span>Balance Must Equal Payment Amount (Diff: ₹{remainingUnallocated.toFixed(2)})</span>
+                </>
               )}
             </button>
           </div>

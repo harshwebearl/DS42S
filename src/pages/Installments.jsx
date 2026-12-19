@@ -11,7 +11,8 @@ import {
   Clock,
   Edit2,
   Trash2,
-  X
+  X,
+  Star
 } from 'lucide-react';
 import Modal from '../components/common/Modal';
 import Badge from '../components/common/Badge';
@@ -233,7 +234,7 @@ export default function Installments() {
           >
             {years.map((y) => (
               <option key={y._id} value={y._id}>
-                Year {y.yearName} {y.isCurrent ? '★ (Active Accounting Year)' : ''}
+                Year {y.yearName} {y.isCurrent ? '(Active Accounting Year)' : ''}
               </option>
             ))}
           </select>
@@ -241,6 +242,15 @@ export default function Installments() {
 
         {selectedYearObj && (
           <div className="flex items-center gap-4 text-xs bg-slate-50 px-4 py-2 rounded-lg border border-slate-100">
+            {selectedYearObj.isCurrent && (
+              <>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold text-[11px]">
+                  <Star className="h-3 w-3 fill-indigo-600 text-indigo-600 shrink-0" />
+                  <span>Active Year</span>
+                </span>
+                <div className="h-6 w-px bg-slate-200" />
+              </>
+            )}
             <div>
               <span className="text-slate-500">Period:</span>
               <p className="font-semibold text-slate-800">
