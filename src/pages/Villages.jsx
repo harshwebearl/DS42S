@@ -115,8 +115,8 @@ export default function Villages() {
   // Bulk Actions
   const handleBulkStatus = async (targetStatus) => {
     if (selectedIds.length === 0) return;
-    const actionLabel = targetStatus === 'ACTIVE' ? 'સક્રિય (ACTIVE)' : 'નિષ્ક્રિય (INACTIVE)';
-    if (!window.confirm(`શું તમે પસંદ કરેલા ${selectedIds.length} ગામને ${actionLabel} કરવા માંગો છો?`)) {
+    const actionLabel = targetStatus === 'ACTIVE' ? 'ACTIVE' : 'INACTIVE';
+    if (!window.confirm(`Are you sure you want to set ${selectedIds.length} selected village(s) to ${actionLabel}?`)) {
       return;
     }
 
@@ -147,9 +147,9 @@ export default function Villages() {
 
     // Check which ones have linked members
     const busyVillages = displayedVillages.filter(v => selectedIds.includes(v._id) && v.memberCount > 0);
-    let confirmPrompt = `શું તમે પસંદ કરેલા ${selectedIds.length} ગામને ડિલીટ કરવા માંગો છો?`;
+    let confirmPrompt = `Are you sure you want to delete ${selectedIds.length} selected village(s)?`;
     if (busyVillages.length > 0) {
-      confirmPrompt += `\n\nનોંધ: આમાંથી ${busyVillages.length} ગામમાં સભ્યો નોંધાયેલા હોવાથી તે ડિલીટ નહીં થાય. બાકીના ખાલી ગામ ડિલીટ થશે.`;
+      confirmPrompt += `\n\nNote: ${busyVillages.length} village(s) have registered members and will not be deleted. Remaining empty villages will be deleted.`;
     }
 
     if (!window.confirm(confirmPrompt)) {
@@ -340,12 +340,12 @@ export default function Villages() {
                 value={selectedVillageDropdown}
                 onChange={(e) => setSelectedVillageDropdown(e.target.value)}
                 className="text-xs rounded-lg border border-slate-300 px-3 py-1.5 bg-white text-slate-700 min-w-[180px] focus:ring-2 focus:ring-indigo-600"
-                title="ગામ પસંદ કરો (Select Village)"
+                title="Select Village"
               >
-                <option value="">બધા ગામ (All Villages - {villageOptions.length})</option>
+                <option value="">All Villages ({villageOptions.length})</option>
                 {villageOptions.map((v) => (
                   <option key={v._id} value={v._id}>
-                    {v.name} {v.taluka ? `(${v.taluka})` : ''} - {v.memberCount || 0} સભ્યો
+                    {v.name} {v.taluka ? `(${v.taluka})` : ''} - {v.memberCount || 0} Members
                   </option>
                 ))}
               </select>
@@ -383,10 +383,10 @@ export default function Villages() {
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-indigo-600 text-white shadow-xs">
               <CheckSquare className="h-3.5 w-3.5" />
-              {selectedIds.length} ગામ પસંદ કરેલ ({selectedIds.length} Selected)
+              {selectedIds.length} Selected
             </span>
             <span className="text-xs text-indigo-900 font-semibold hidden sm:inline">
-              તમે પસંદ કરેલા ગામ પર બલ્ક એક્શન લઈ શકો છો:
+              Choose a bulk action for selected villages:
             </span>
           </div>
 
@@ -402,10 +402,10 @@ export default function Villages() {
                   }
                 }}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-indigo-300 text-indigo-700 hover:bg-indigo-50 text-xs font-bold shadow-2xs transition cursor-pointer"
-                title={selectedIds.length === 1 ? 'આ ગામના સભ્યો જુઓ' : `પસંદ કરેલા ${selectedIds.length} ગામના સભ્યો જુઓ`}
+                title={selectedIds.length === 1 ? 'View members of this village' : `View members of ${selectedIds.length} selected villages`}
               >
                 <Users className="h-3.5 w-3.5 text-indigo-600" />
-                <span>સભ્યો જુઓ ({selectedIds.length > 1 ? `${selectedIds.length} ગામ` : 'View Members'})</span>
+                <span>View Members{selectedIds.length > 1 ? ` (${selectedIds.length} Villages)` : ''}</span>
                 <ExternalLink className="h-3 w-3 text-indigo-500" />
               </button>
             )}
@@ -415,10 +415,10 @@ export default function Villages() {
               onClick={() => handleBulkStatus('ACTIVE')}
               disabled={bulkProcessing}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-2xs transition disabled:opacity-50"
-              title="પસંદ કરેલા ગામ સક્રિય કરો"
+              title="Set selected villages to Active"
             >
               <CheckCircle2 className="h-3.5 w-3.5" />
-              <span>સક્રિય કરો (Set Active)</span>
+              <span>Set Active</span>
             </button>
 
             {/* Set Inactive */}
@@ -426,10 +426,10 @@ export default function Villages() {
               onClick={() => handleBulkStatus('INACTIVE')}
               disabled={bulkProcessing}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-2xs transition disabled:opacity-50"
-              title="પસંદ કરેલા ગામ નિષ્ક્રિય કરો"
+              title="Set selected villages to Inactive"
             >
               <Power className="h-3.5 w-3.5" />
-              <span>નિષ્ક્રિય કરો (Set Inactive)</span>
+              <span>Set Inactive</span>
             </button>
 
             {/* Delete Selected */}
@@ -437,10 +437,10 @@ export default function Villages() {
               onClick={handleBulkDelete}
               disabled={bulkProcessing}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-2xs transition disabled:opacity-50"
-              title="પસંદ કરેલા ગામ ડિલીટ કરો"
+              title="Delete selected villages"
             >
               <Trash2 className="h-3.5 w-3.5" />
-              <span>ડિલીટ કરો (Delete Selected)</span>
+              <span>Delete Selected</span>
             </button>
 
             {/* Clear Selection */}
@@ -448,10 +448,10 @@ export default function Villages() {
               onClick={handleClearSelection}
               disabled={bulkProcessing}
               className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-semibold transition"
-              title="પસંદગી રદ કરો"
+              title="Clear selection"
             >
               <X className="h-3.5 w-3.5 text-slate-500" />
-              <span>રદ કરો</span>
+              <span>Cancel</span>
             </button>
           </div>
         </div>

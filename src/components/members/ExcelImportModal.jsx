@@ -19,7 +19,7 @@ import { isValidOptionalPan } from '../../utils/panValidation';
 
 const SYSTEM_FIELDS = [
   { key: 'fullName', label: 'Full Name', required: true, aliases: ['name', 'fullname', 'full name', 'member name', 'sabhyanu naam', 'naam'] },
-  { key: 'villageName', label: 'Village / Gam', required: true, aliases: ['village', 'gam', 'city', 'town', 'village name', 'gamnu naam'] },
+  { key: 'villageName', label: 'Village', required: true, aliases: ['village', 'gam', 'city', 'town', 'village name', 'gamnu naam'] },
   { key: 'memberId', label: 'Member ID', required: false, aliases: ['id', 'memberid', 'member id', 'sr no', 'srno', 's.no', 'kramank', 'sabhyakram'] },
   { key: 'mobileNumber', label: 'Mobile Number', required: false, aliases: ['mobile', 'phone', 'contact', 'mobile no', 'cell', 'phone no'] },
   { key: 'dob', label: 'Date of Birth', required: false, aliases: ['dob', 'birth date', 'birthdate', 'date of birth', 'janma tarikh'] },

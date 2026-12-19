@@ -309,7 +309,7 @@ export default function ChequeClearance() {
                         <button
                           type="button"
                           onClick={() => openDeleteConfirm(c)}
-                          title="ચેક ડિલીટ કરો (Delete Cheque)"
+                          title="Delete Cheque"
                           className="p-1.5 rounded-lg border border-slate-200 text-slate-400 hover:text-rose-600 hover:bg-rose-50 hover:border-rose-200 transition inline-flex items-center cursor-pointer ml-1"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -498,8 +498,8 @@ export default function ChequeClearance() {
       <Modal
         isOpen={!!chequeToDelete}
         onClose={() => setChequeToDelete(null)}
-        title={`ચેક ડિલીટ કરો: #${chequeToDelete?.chequeDetails?.chequeNumber || 'N/A'}`}
-        subtitle="ચેક ટ્રાન્ઝેક્શનને સિસ્ટમમાંથી કાયમ માટે ડિલીટ કરવા માટે પુષ્ટિ કરો."
+        title={`Delete Cheque: #${chequeToDelete?.chequeDetails?.chequeNumber || 'N/A'}`}
+        subtitle="Confirm permanent deletion of this cheque transaction from the system."
       >
         {errorMsg && (
           <div className="mb-4 rounded-lg bg-rose-50 p-3 text-xs text-rose-700 flex items-start gap-2 border border-rose-200">
@@ -513,9 +513,9 @@ export default function ChequeClearance() {
             <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg text-amber-900 flex items-start gap-2">
               <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-amber-600" />
               <div>
-                <p className="font-bold">મહત્વપૂર્ણ ચેતવણી:</p>
+                <p className="font-bold">Important Warning:</p>
                 <p className="mt-0.5">
-                  આ ચેક <strong>CLEARED</strong> છે. તેને ડિલીટ કરવાથી જોડાયેલા તમામ સભ્યોના હપ્તા ચૂકવણી (Dues) રિવર્ટ થશે અને લેજરમાંથી ક્રેડિટ આપમેળે હટી જશે.
+                  This cheque is <strong>CLEARED</strong>. Deleting it will revert all linked member installment dues and automatically remove credits from their ledgers.
                 </p>
               </div>
             </div>
@@ -523,37 +523,37 @@ export default function ChequeClearance() {
 
           <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
             <div className="flex justify-between">
-              <span className="text-slate-500 font-semibold">ચેક નંબર:</span>
+              <span className="text-slate-500 font-semibold">Cheque Number:</span>
               <span className="font-mono font-bold text-slate-800">#{chequeToDelete?.chequeDetails?.chequeNumber || 'N/A'}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500 font-semibold">બેંકનું નામ:</span>
+              <span className="text-slate-500 font-semibold">Bank Name:</span>
               <span className="font-bold text-slate-800">{chequeToDelete?.chequeDetails?.bankName}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500 font-semibold">ચૂકવનારનું નામ (Payer):</span>
+              <span className="text-slate-500 font-semibold">Payer Name:</span>
               <span className="font-bold text-slate-800">{chequeToDelete?.payerName}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500 font-semibold">ટ્રાન્ઝેક્શન ID:</span>
+              <span className="text-slate-500 font-semibold">Transaction ID:</span>
               <span className="font-mono text-slate-600">{chequeToDelete?.transactionId}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500 font-semibold">રકમ (Amount):</span>
+              <span className="text-slate-500 font-semibold">Amount:</span>
               <span className="font-mono font-black text-indigo-700">{chequeToDelete?.formattedTotalAmount}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-slate-500 font-semibold">હાલનું સ્ટેટસ:</span>
+              <span className="text-slate-500 font-semibold">Current Status:</span>
               <Badge status={chequeToDelete?.paymentStatus} />
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500 font-semibold">જોડાયેલા સભ્યો:</span>
-              <span className="font-bold text-slate-700">{chequeToDelete?.allocations?.length || 1} સભ્ય</span>
+              <span className="text-slate-500 font-semibold">Linked Members:</span>
+              <span className="font-bold text-slate-700">{chequeToDelete?.allocations?.length || 1} Member(s)</span>
             </div>
           </div>
 
           <p className="text-slate-600 font-medium">
-            શું તમે ખરેખર આ ચેક ટ્રાન્ઝેક્શન ડિલીટ કરવા માંગો છો? આ ક્રિયા રદ થઈ શકશે નહીં.
+            Are you sure you want to delete this cheque transaction? This action cannot be undone.
           </p>
 
           <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
@@ -563,7 +563,7 @@ export default function ChequeClearance() {
               disabled={deleting}
               className="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold cursor-pointer"
             >
-              રદ કરો (Cancel)
+              Cancel
             </button>
             <button
               type="button"
@@ -579,7 +579,7 @@ export default function ChequeClearance() {
               ) : (
                 <>
                   <Trash2 className="h-4 w-4" />
-                  <span>હા, ડિલીટ કરો (Delete Cheque)</span>
+                  <span>Yes, Delete Cheque</span>
                 </>
               )}
             </button>

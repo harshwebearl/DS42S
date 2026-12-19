@@ -668,7 +668,7 @@ export default function BulkPayment() {
                   title={allOverdueWaived ? 'Restore Overdue Penalties' : 'Waive all overdue penalties for selected members'}
                 >
                   <ShieldAlert className="h-3.5 w-3.5" />
-                  {allOverdueWaived ? 'દંડ પાછો ઉમેરો (Restore Penalties)' : 'બધાનો દંડ માફ કરો (Waive All Penalties)'}
+                  {allOverdueWaived ? 'Restore Penalties' : 'Waive All Penalties'}
                 </button>
               )}
 
@@ -813,7 +813,7 @@ export default function BulkPayment() {
               <div className="flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 shrink-0 text-amber-600" />
                 <div>
-                  <span className="font-bold">Penalties Waived (દંડ માફ કર્યો):</span>{' '}
+                  <span className="font-bold">Penalties Waived:</span>{' '}
                   ₹{totalPenaltiesWaived.toFixed(2)} overdue penalty waived by director decision. Members will only be charged base installment amounts.
                 </div>
               </div>

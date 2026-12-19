@@ -433,16 +433,16 @@ export default function Members() {
                   ? 'border-indigo-500 bg-indigo-50/70 text-indigo-900 font-bold ring-1 ring-indigo-400'
                   : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
               }`}
-              title="ગામ પસંદ કરો (Select Multiple Villages)"
+              title="Select Multiple Villages"
             >
               <div className="flex items-center gap-1.5 truncate">
                 <Building2 className="h-3.5 w-3.5 text-indigo-600 shrink-0" />
                 <span className="truncate">
                   {selectedVillages.length === 0
-                    ? 'બધા ગામ (All Villages)'
+                    ? 'All Villages'
                     : selectedVillages.length === 1
-                    ? (villages.find((x) => x._id === selectedVillages[0])?.name || '1 ગામ પસંદ')
-                    : `${selectedVillages.length} ગામ પસંદ કરેલ`}
+                    ? (villages.find((x) => x._id === selectedVillages[0])?.name || '1 Village Selected')
+                    : `${selectedVillages.length} Villages Selected`}
                 </span>
               </div>
               <div className="flex items-center gap-1 shrink-0">
@@ -461,7 +461,7 @@ export default function Members() {
                 <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                   <span className="font-bold text-xs text-slate-800 flex items-center gap-1.5">
                     <Building2 className="h-4 w-4 text-indigo-600" />
-                    ગામ ફિલ્ટર (Multiple Villages)
+                    Village Filter (Multiple Villages)
                   </span>
                   <button
                     type="button"
@@ -477,7 +477,7 @@ export default function Members() {
                   <Search className="h-3.5 w-3.5 absolute left-2.5 top-2 text-slate-400" />
                   <input
                     type="text"
-                    placeholder="ગામ શોધો... (Search village)"
+                    placeholder="Search village..."
                     value={villageSearchQuery}
                     onChange={(e) => setVillageSearchQuery(e.target.value)}
                     className="w-full pl-8 pr-3 py-1 text-xs rounded-lg border border-slate-200 focus:ring-1 focus:ring-indigo-500"
@@ -491,7 +491,7 @@ export default function Members() {
                     onClick={handleSelectAllVillages}
                     className="font-bold text-indigo-600 hover:text-indigo-800 hover:underline cursor-pointer"
                   >
-                    બધા પસંદ કરો (Select All)
+                    Select All
                   </button>
                   {selectedVillages.length > 0 && (
                     <button
@@ -499,7 +499,7 @@ export default function Members() {
                       onClick={handleClearAllVillages}
                       className="font-bold text-rose-600 hover:text-rose-800 hover:underline cursor-pointer"
                     >
-                      પસંદગી રદ કરો (Clear)
+                      Clear
                     </button>
                   )}
                 </div>
@@ -507,7 +507,7 @@ export default function Members() {
                 {/* Village Checkboxes List */}
                 <div className="max-h-60 overflow-y-auto divide-y divide-slate-100 pr-1 space-y-0.5">
                   {filteredVillageOptions.length === 0 ? (
-                    <div className="py-4 text-center text-xs text-slate-400">કોઈ ગામ મળ્યું નથી.</div>
+                    <div className="py-4 text-center text-xs text-slate-400">No villages found.</div>
                   ) : (
                     filteredVillageOptions.map((v) => {
                       const isChecked = selectedVillages.includes(v._id);
@@ -544,14 +544,14 @@ export default function Members() {
                 {/* Footer */}
                 <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
                   <span className="text-slate-500 font-medium">
-                    {selectedVillages.length} of {villages.length} પસંદ કરેલ
+                    {selectedVillages.length} of {villages.length} selected
                   </span>
                   <button
                     type="button"
                     onClick={() => setIsVillageDropdownOpen(false)}
                     className="px-3 py-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-bold shadow-2xs transition cursor-pointer"
                   >
-                    Done (લાગુ કરો)
+                    Done
                   </button>
                 </div>
               </div>
@@ -576,7 +576,7 @@ export default function Members() {
           {/* Sorting Filter: Ascending / Descending with default Ascending */}
           <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 px-2.5 py-1 rounded-lg">
             <ArrowUpDown className="h-3.5 w-3.5 text-indigo-600 shrink-0" />
-            <span className="text-[11px] font-bold text-slate-500 whitespace-nowrap">ક્રમ / Order:</span>
+            <span className="text-[11px] font-bold text-slate-500 whitespace-nowrap">Order:</span>
             <select
               value={`${sortBy}:${sortOrder}`}
               onChange={(e) => {
@@ -587,12 +587,12 @@ export default function Members() {
               }}
               className="text-xs font-semibold rounded border border-slate-300 px-2 py-0.5 bg-white text-slate-800 focus:ring-1 focus:ring-indigo-500"
             >
-              <option value="memberId:asc">Member ID: ચડતો ક્રમ (Ascending) [Default]</option>
-              <option value="memberId:desc">Member ID: ઉતરતો ક્રમ (Descending)</option>
-              <option value="fullName:asc">નામ (A → Z): ચડતો ક્રમ (Ascending)</option>
-              <option value="fullName:desc">નામ (Z → A): ઉતરતો ક્રમ (Descending)</option>
-              <option value="joiningDate:asc">જોડાણ તારીખ: જૂની થી નવી (Ascending)</option>
-              <option value="joiningDate:desc">જોડાણ તારીખ: નવી થી જૂની (Descending)</option>
+              <option value="memberId:asc">Member ID: Ascending [Default]</option>
+              <option value="memberId:desc">Member ID: Descending</option>
+              <option value="fullName:asc">Name (A → Z): Ascending</option>
+              <option value="fullName:desc">Name (Z → A): Descending</option>
+              <option value="joiningDate:asc">Joining Date: Oldest First (Ascending)</option>
+              <option value="joiningDate:desc">Joining Date: Newest First (Descending)</option>
             </select>
 
             {/* Quick Toggle Button between Asc and Desc */}
@@ -607,7 +607,7 @@ export default function Members() {
                   ? 'bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100'
                   : 'bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-100'
               }`}
-              title={`હાલનો ક્રમ: ${sortOrder === 'asc' ? 'ચડતો ક્રમ (Ascending)' : 'ઉતરતો ક્રમ (Descending)'}. ક્લિક કરીને બદલો.`}
+              title={`Current order: ${sortOrder === 'asc' ? 'Ascending' : 'Descending'}. Click to toggle.`}
             >
               {sortOrder === 'asc' ? (
                 <>
@@ -646,7 +646,7 @@ export default function Members() {
           <div className="flex flex-wrap items-center gap-2">
             <div className="flex items-center gap-1.5 text-xs font-bold text-indigo-900 mr-1">
               <Building2 className="h-4 w-4 text-indigo-600" />
-              <span>પસંદ કરેલા ગામ ({selectedVillages.length}):</span>
+              <span>Selected Villages ({selectedVillages.length}):</span>
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
               {selectedVillages.map((id) => {
@@ -675,7 +675,7 @@ export default function Members() {
             onClick={handleClearAllVillages}
             className="text-xs font-bold text-rose-600 hover:text-rose-800 hover:underline px-2 py-1 rounded transition cursor-pointer"
           >
-            બધા હટાવો (Clear all)
+            Clear all
           </button>
         </div>
       )}
@@ -689,7 +689,7 @@ export default function Members() {
                 <th
                   className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition select-none group"
                   onClick={() => handleSort('memberId')}
-                  title="Click to sort by Member ID (ચડતો / ઉતરતો ક્રમ)"
+                  title="Click to sort by Member ID (Ascending / Descending)"
                 >
                   <div className="flex items-center gap-1.5">
                     <span>Member ID</span>

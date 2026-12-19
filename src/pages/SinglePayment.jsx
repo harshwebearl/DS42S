@@ -320,7 +320,7 @@ export default function SinglePayment() {
                                     <span>All Penalties Waived</span>
                                   </span>
                                 )
-                                : 'Waive All Penalties (દંડ ના લેવો)'}
+                                : 'Waive All Penalties'}
                             </button>
                             <span>•</span>
                           </>
@@ -412,10 +412,10 @@ export default function SinglePayment() {
                                         {isWaived ? (
                                           <>
                                             <Check className="h-3 w-3 shrink-0" />
-                                            <span>દંડ માફ છે (Penalty Waived)</span>
+                                            <span>Penalty Waived</span>
                                           </>
                                         ) : (
-                                          'દંડ ના લેવો (Waive Penalty)'
+                                          'Waive Penalty'
                                         )}
                                       </span>
                                     </label>
@@ -518,7 +518,7 @@ export default function SinglePayment() {
                     <div className="p-2.5 bg-rose-50 border border-rose-200 rounded-lg text-rose-800 text-[11px] flex items-start gap-2">
                       <AlertCircle className="h-4 w-4 shrink-0 text-rose-600 mt-0.5" />
                       <div>
-                        <strong>Penalty Applicable (&gt; 3 Months Overdue):</strong> A late payment penalty of ₹{penaltySelectedTotal.toFixed(2)} has been automatically calculated and included in the collection total. You can waive it anytime using the "દંડ ના લેવો" checkbox.
+                        <strong>Penalty Applicable (&gt; 3 Months Overdue):</strong> A late payment penalty of ₹{penaltySelectedTotal.toFixed(2)} has been automatically calculated and included in the collection total. You can waive it anytime using the "Waive Penalty" checkbox.
                       </div>
                     </div>
                   )}

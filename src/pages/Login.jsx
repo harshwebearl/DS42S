@@ -124,7 +124,7 @@ export default function Login() {
           {/* Top Pill Badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-white/10 to-white/5 border border-white/10 backdrop-blur-md text-amber-300 text-xs font-bold tracking-wide shadow-xs">
             <Sparkles className="h-3.5 w-3.5 text-amber-400 animate-pulse" />
-            <span>સેન્ટ્રલ ડિરેક્ટર પોર્ટલ • Central Management Console</span>
+            <span>Central Director Portal • Central Management Console</span>
           </div>
 
           {/* Emblem & Organization Titles */}
@@ -132,17 +132,17 @@ export default function Login() {
             <div className="flex items-center gap-4">
               <div className="h-16 w-16 sm:h-20 sm:w-20 rounded-2xl bg-gradient-to-tr from-amber-500 via-indigo-600 to-amber-400 p-0.5 shadow-xl shadow-indigo-600/30 flex items-center justify-center shrink-0">
                 <div className="h-full w-full bg-slate-950 rounded-[14px] flex flex-col items-center justify-center text-center p-1">
-                  <span className="text-[10px] font-bold text-amber-400 leading-none">શ્રી</span>
-                  <span className="text-xl sm:text-2xl font-black text-white leading-none mt-0.5 tracking-tight">૪૨</span>
-                  <span className="text-[9px] font-semibold text-slate-400 leading-none mt-0.5">જ્ઞાતિ</span>
+                  <span className="text-[9px] font-bold text-amber-400 leading-none tracking-wider">SHREE</span>
+                  <span className="text-xl sm:text-2xl font-black text-white leading-none mt-0.5 tracking-tight">42</span>
+                  <span className="text-[8px] font-semibold text-slate-400 leading-none mt-0.5 tracking-wider">GNATI</span>
                 </div>
               </div>
               <div>
                 <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight">
-                  શ્રી દશાશ્રીમાળી ૪૨ જ્ઞાતિ
+                  Shree Dashashremali 42 Gnati
                 </h1>
                 <p className="text-base sm:text-lg font-bold bg-gradient-to-r from-amber-400 to-amber-200 bg-clip-text text-transparent">
-                  સુરક્ષા સમિતિ — Director Portal
+                  Suraksha Samiti — Director Portal
                 </p>
                 <p className="text-xs text-slate-400 font-mono mt-0.5">
                   Shree Dashashremali 42 Gnati Suraksha Samiti
@@ -151,8 +151,8 @@ export default function Login() {
             </div>
 
             <p className="text-xs sm:text-sm text-slate-300/80 leading-relaxed max-w-xl pt-1">
-              સમાજના કલ્યાણ, સભ્યોની સુરક્ષા અને પારદર્શક નાણાકીય હિસાબ માટેનું અધિકૃત ડિરેક્ટર પોર્ટલ.
-              સભ્ય સંચાલન, વાર્ષિક હપ્તા, દંડ નિયમો અને ત્વરિત રસીદ કલેક્શનની કેન્દ્રિય વ્યવસ્થા.
+              Official Director Portal for community welfare, member security, and transparent financial accounting.
+              Centralized management for member records, annual installments, penalty rules, and instant receipt collection.
             </p>
           </div>
 
@@ -162,9 +162,9 @@ export default function Login() {
               <div className="h-8 w-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center mb-2">
                 <ShieldCheck className="h-4 w-4" />
               </div>
-              <h4 className="font-bold text-xs text-white">ડિરેક્ટર સુરક્ષા (RBAC)</h4>
+              <h4 className="font-bold text-xs text-white">Director Security (RBAC)</h4>
               <p className="text-[11px] text-slate-400 mt-1 leading-snug">
-                મલ્ટિ-ડિરેક્ટર એક્સેસ અને ઓટોમેટિક ઓડિટ હિસ્ટ્રી.
+                Multi-director access control and automatic audit history.
               </p>
             </div>
 
@@ -172,9 +172,9 @@ export default function Login() {
               <div className="h-8 w-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center mb-2">
                 <CreditCard className="h-4 w-4" />
               </div>
-              <h4 className="font-bold text-xs text-white">સ્માર્ટ કલેક્શન</h4>
+              <h4 className="font-bold text-xs text-white">Smart Collection</h4>
               <p className="text-[11px] text-slate-400 mt-1 leading-snug">
-                સિંગલ & બલ્ક પેમેન્ટ સાથે તાત્કાલિક ડિજિટલ રસીદ.
+                Single &amp; bulk payments with instant digital receipts.
               </p>
             </div>
 
@@ -182,9 +182,9 @@ export default function Login() {
               <div className="h-8 w-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-2">
                 <Building2 className="h-4 w-4" />
               </div>
-              <h4 className="font-bold text-xs text-white">હપ્તા અને દંડ વ્યવસ્થા</h4>
+              <h4 className="font-bold text-xs text-white">Installment &amp; Penalty System</h4>
               <p className="text-[11px] text-slate-400 mt-1 leading-snug">
-                ૩ મહિના ઓવરડ્યુ ઓટો-દંડ અને ડિરેક્ટર મુક્તિ વિકલ્પ.
+                3-month overdue auto-penalty with director waiver option.
               </p>
             </div>
           </div>
@@ -192,7 +192,7 @@ export default function Login() {
           {/* Footnote */}
           <div className="pt-2 text-[11px] text-slate-400 flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>કેન્દ્રિય કાર્યાલય: મહુવા / ભાવનગર, ગુજરાત • સુરક્ષિત અને સંરક્ષિત ડેટા સિસ્ટમ</span>
+            <span>Head Office: Mahuva / Bhavnagar, Gujarat • Secure &amp; Protected Data System</span>
           </div>
         </div>
 
@@ -208,7 +208,7 @@ export default function Login() {
               <div className="mb-5 rounded-xl bg-rose-50 p-3.5 text-xs text-rose-800 flex items-start gap-2.5 border border-rose-200 shadow-2xs animate-fade-in">
                 <AlertCircle className="h-4 w-4 shrink-0 text-rose-600 mt-0.5" />
                 <div>
-                  <strong className="font-bold">પ્રવેશ નિષ્ફળ (Login Failed):</strong>
+                  <strong className="font-bold">Login Failed:</strong>
                   <p className="mt-0.5">{error}</p>
                 </div>
               </div>
@@ -223,10 +223,10 @@ export default function Login() {
                     Authorized Director Sign-In
                   </div>
                   <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                    ડિરેક્ટર પ્રવેશ • Welcome Back
+                    Director Sign In • Welcome Back
                   </h2>
                   <p className="text-xs text-slate-500 mt-1">
-                    પોતાના રજીસ્ટર્ડ ઇમેઇલ અને પાસવર્ડ દ્વારા લોગિન કરો.
+                    Sign in with your registered email and password.
                   </p>
                 </div>
 
@@ -266,7 +266,7 @@ export default function Login() {
                         }}
                         className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition hover:underline cursor-pointer"
                       >
-                        પાસવર્ડ ભૂલી ગયા? (Forgot?)
+                        Forgot Password?
                       </button>
                     </div>
                     <div className="relative rounded-xl shadow-2xs">
@@ -306,7 +306,7 @@ export default function Login() {
                         onChange={(e) => setRememberMe(e.target.checked)}
                         className="h-4 w-4 text-indigo-600 rounded focus:ring-indigo-500 border-slate-300 cursor-pointer"
                       />
-                      <span className="text-slate-600 font-medium">સુરક્ષિત સત્ર (Stay logged in)</span>
+                      <span className="text-slate-600 font-medium">Stay logged in</span>
                     </label>
                     <span className="text-[11px] text-emerald-700 font-semibold flex items-center gap-1 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
                       <ShieldCheck className="h-3 w-3" />
@@ -324,12 +324,12 @@ export default function Login() {
                       {loading ? (
                         <>
                           <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                          <span>ઓથેન્ટિકેશન થઈ રહ્યું છે...</span>
+                          <span>Authenticating...</span>
                         </>
                       ) : (
                         <>
                           <ShieldCheck className="h-4 w-4" />
-                          <span>સાઇન-ઇન કરો (Sign In to Portal)</span>
+                          <span>Sign In to Portal</span>
                           <ArrowRight className="h-4 w-4 ml-1" />
                         </>
                       )}
@@ -340,7 +340,7 @@ export default function Login() {
                 {/* Footer Notice */}
                 <div className="pt-3 border-t border-slate-100 text-center">
                   <p className="text-[11px] text-slate-400">
-                    આ કન્સોલ ફક્ત શ્રી દશાશ્રીમાળી ૪૨ જ્ઞાતિ સુરક્ષા સમિતિના માન્ય ડિરેક્ટર્સ માટે છે.
+                    This console is strictly for authorized Directors of Shree Dashashremali 42 Gnati Suraksha Samiti.
                   </p>
                 </div>
               </div>
@@ -354,10 +354,10 @@ export default function Login() {
                     </div>
                     <div>
                       <h3 className="font-black text-slate-900 text-sm">
-                        પાસવર્ડ પુનઃપ્રાપ્તિ (Password Recovery)
+                        Password Recovery
                       </h3>
                       <p className="text-[11px] text-slate-500">
-                        {step === 1 ? 'પગલું ૧: વેરિફિકેશન કોડ મેળવો' : 'પગલું ૨: નવો પાસવર્ડ સેટ કરો'}
+                        {step === 1 ? 'Step 1: Get Verification Code' : 'Step 2: Set New Password'}
                       </p>
                     </div>
                   </div>
@@ -379,7 +379,7 @@ export default function Login() {
                   /* Step 1: Request Code */
                   <form onSubmit={handleRequestReset} className="space-y-4">
                     <p className="text-xs text-slate-600 leading-relaxed">
-                      પોતાનો રજીસ્ટર્ડ ડિરેક્ટર ઇમેઇલ દાખલ કરો જેથી સિસ્ટમ સુરક્ષિત વેરિફિકેશન કોડ જનરેટ કરશે:
+                      Enter your registered Director email address and the system will generate a secure verification code:
                     </p>
                     <div>
                       <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
@@ -404,7 +404,7 @@ export default function Login() {
                       className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition shadow-xs cursor-pointer flex items-center justify-center gap-1.5"
                     >
                       <KeyRound className="h-4 w-4" />
-                      <span>વેરિફિકેશન કોડ જનરેટ કરો (Generate Code)</span>
+                      <span>Generate Verification Code</span>
                     </button>
                   </form>
                 ) : (
@@ -414,7 +414,7 @@ export default function Login() {
                       <div className="p-3.5 bg-amber-50 border border-amber-300 rounded-xl text-xs text-amber-900 flex items-center justify-between gap-2 shadow-2xs">
                         <div>
                           <span className="text-[10px] uppercase font-bold text-amber-700 block">
-                            સુરક્ષા વેરિફિકેશન કોડ:
+                            Security Verification Code:
                           </span>
                           <span className="font-mono font-black text-base tracking-widest text-amber-950">
                             {generatedCode}
@@ -491,7 +491,7 @@ export default function Login() {
                       className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition shadow-xs cursor-pointer flex items-center justify-center gap-1.5"
                     >
                       <CheckCircle2 className="h-4 w-4" />
-                      <span>નવો પાસવર્ડ સેવ કરો (Update Password)</span>
+                      <span>Update Password</span>
                     </button>
                   </form>
                 )}
