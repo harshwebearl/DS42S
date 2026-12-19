@@ -5,6 +5,8 @@ import Modal from '../components/common/Modal';
 import Badge from '../components/common/Badge';
 import { fetchAllMembers } from '../utils/memberApi';
 import IfscInput from '../components/common/IfscInput';
+import MobileInput from '../components/common/MobileInput';
+import { isValidOptionalMobile, MOBILE_VALIDATION_ERROR } from '../utils/mobileValidation';
 import SinglePaymentReceipt from '../components/receipts/SinglePaymentReceipt';
 import BulkPaymentReceipt from '../components/receipts/BulkPaymentReceipt';
 
@@ -231,6 +233,10 @@ export default function PaymentManagement() {
   const handleSave = async (event) => {
     event.preventDefault();
     setError('');
+    if (!isValidOptionalMobile(form.payerMobile)) {
+      setError(MOBILE_VALIDATION_ERROR);
+      return;
+    }
     setSaving(true);
     try {
       const response = await api.put(`/payments/${form._id}`, {
@@ -420,7 +426,11 @@ export default function PaymentManagement() {
                 <input required value={form.payerName} onChange={(event) => setForm({ ...form, payerName: event.target.value })} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal" />
               </label>
               <label className="font-bold text-slate-700">Payer Mobile
-                <input value={form.payerMobile} onChange={(event) => setForm({ ...form, payerMobile: event.target.value })} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal" />
+                <MobileInput
+                  value={form.payerMobile}
+                  onValueChange={(payerMobile) => setForm({ ...form, payerMobile })}
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal font-mono"
+                />
               </label>
               <label className="font-bold text-slate-700">Payment Date
                 <input type="date" required value={form.paymentDate} onChange={(event) => setForm({ ...form, paymentDate: event.target.value })} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal" />

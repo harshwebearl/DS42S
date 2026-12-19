@@ -12,6 +12,8 @@ import {
   Filter
 } from 'lucide-react';
 import Badge from '../components/common/Badge';
+import MobileInput from '../components/common/MobileInput';
+import { isValidOptionalMobile, MOBILE_VALIDATION_ERROR } from '../utils/mobileValidation';
 
 export default function Settings() {
   const { director, updateProfile } = useAuth();
@@ -69,6 +71,10 @@ export default function Settings() {
     e.preventDefault();
     setProfileMsg('');
     setProfileError('');
+    if (!isValidOptionalMobile(profileForm.phone)) {
+      setProfileError(MOBILE_VALIDATION_ERROR);
+      return;
+    }
     try {
       const res = await api.put('/auth/profile', profileForm);
       setProfileMsg(res.data.message);
@@ -159,10 +165,9 @@ export default function Settings() {
 
             <div>
               <label className="block font-bold text-slate-700 mb-1">Contact Phone</label>
-              <input
-                type="tel"
+              <MobileInput
                 value={profileForm.phone}
-                onChange={(e) => setProfileForm({ ...profileForm, phone: e.target.value })}
+                onValueChange={(phone) => setProfileForm({ ...profileForm, phone })}
                 className="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono"
               />
             </div>

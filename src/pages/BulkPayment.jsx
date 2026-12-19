@@ -19,6 +19,8 @@ import {
 } from 'lucide-react';
 import Modal from '../components/common/Modal';
 import IfscInput from '../components/common/IfscInput';
+import MobileInput from '../components/common/MobileInput';
+import { isValidOptionalMobile, MOBILE_VALIDATION_ERROR } from '../utils/mobileValidation';
 import BulkPaymentReceipt from '../components/receipts/BulkPaymentReceipt';
 import Badge from '../components/common/Badge';
 
@@ -337,6 +339,11 @@ export default function BulkPayment() {
       return;
     }
 
+    if (!isValidOptionalMobile(payerMobile)) {
+      setErrorMsg(MOBILE_VALIDATION_ERROR);
+      return;
+    }
+
     setSubmitting(true);
     try {
       const payload = {
@@ -419,10 +426,9 @@ export default function BulkPayment() {
 
           <div>
             <label className="block font-bold text-slate-700 mb-1">Payer Mobile Number</label>
-            <input
-              type="tel"
+            <MobileInput
               value={payerMobile}
-              onChange={(e) => setPayerMobile(e.target.value)}
+              onValueChange={setPayerMobile}
               placeholder="10-digit mobile"
               className="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono"
             />

@@ -4,6 +4,8 @@ import { fetchAllMembers } from '../utils/memberApi';
 import { UserCheck, Plus, Search, Edit2, Power, AlertCircle, History } from 'lucide-react';
 import Modal from '../components/common/Modal';
 import Badge from '../components/common/Badge';
+import MobileInput from '../components/common/MobileInput';
+import { isValidOptionalMobile, MOBILE_VALIDATION_ERROR } from '../utils/mobileValidation';
 
 export default function Nominees() {
   const [members, setMembers] = useState([]);
@@ -87,6 +89,10 @@ export default function Nominees() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setModalError('');
+    if (!isValidOptionalMobile(formData.mobileNumber)) {
+      setModalError(MOBILE_VALIDATION_ERROR);
+      return;
+    }
     setSubmitting(true);
     try {
       if (editingNominee) {
@@ -364,10 +370,9 @@ export default function Nominees() {
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block font-bold text-slate-700 mb-1">Mobile Number</label>
-              <input
-                type="tel"
+              <MobileInput
                 value={formData.mobileNumber}
-                onChange={(e) => setFormData({ ...formData, mobileNumber: e.target.value })}
+                onValueChange={(mobileNumber) => setFormData({ ...formData, mobileNumber })}
                 placeholder="10 digit mobile"
                 className="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono"
               />

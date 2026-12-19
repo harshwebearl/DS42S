@@ -32,6 +32,8 @@ import Modal from '../components/common/Modal';
 import Badge from '../components/common/Badge';
 import Pagination from '../components/common/Pagination';
 import ExcelImportModal from '../components/members/ExcelImportModal';
+import MobileInput from '../components/common/MobileInput';
+import { isValidOptionalMobile, MOBILE_VALIDATION_ERROR } from '../utils/mobileValidation';
 
 export default function Members() {
   const [members, setMembers] = useState([]);
@@ -259,6 +261,10 @@ export default function Members() {
   const handleFormSubmit = async (e) => {
     e.preventDefault();
     setFormError('');
+    if (!isValidOptionalMobile(formData.mobileNumber)) {
+      setFormError(MOBILE_VALIDATION_ERROR);
+      return;
+    }
     setSubmitting(true);
     try {
       if (editingMember) {
@@ -853,10 +859,9 @@ export default function Members() {
 
             <div>
               <label className="block font-bold text-slate-700 mb-1">Mobile Number</label>
-              <input
-                type="tel"
+              <MobileInput
                 value={formData.mobileNumber}
-                onChange={(e) => setFormData({ ...formData, mobileNumber: e.target.value })}
+                onValueChange={(mobileNumber) => setFormData({ ...formData, mobileNumber })}
                 placeholder="10 digit mobile"
                 className="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono"
               />

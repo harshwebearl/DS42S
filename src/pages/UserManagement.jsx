@@ -22,6 +22,8 @@ import {
 } from 'lucide-react';
 import Modal from '../components/common/Modal';
 import Badge from '../components/common/Badge';
+import MobileInput from '../components/common/MobileInput';
+import { isValidOptionalMobile, MOBILE_VALIDATION_ERROR } from '../utils/mobileValidation';
 
 export default function UserManagement() {
   const { director: currentDirector } = useAuth();
@@ -137,6 +139,10 @@ export default function UserManagement() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setModalError('');
+    if (!isValidOptionalMobile(form.phone)) {
+      setModalError(MOBILE_VALIDATION_ERROR);
+      return;
+    }
     setSubmitting(true);
 
     try {
@@ -615,11 +621,10 @@ export default function UserManagement() {
               <label className="block font-bold text-slate-700 mb-1">
                 Phone / Mobile Number
               </label>
-              <input
-                type="tel"
+              <MobileInput
                 placeholder="e.g. 9825012345"
                 value={form.phone}
-                onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                onValueChange={(phone) => setForm({ ...form, phone })}
                 className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-indigo-500 font-mono"
               />
             </div>

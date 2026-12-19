@@ -14,6 +14,7 @@ import {
   Check
 } from 'lucide-react';
 import Modal from '../common/Modal';
+import { isValidOptionalMobile } from '../../utils/mobileValidation';
 
 const SYSTEM_FIELDS = [
   { key: 'fullName', label: 'Full Name', required: true, aliases: ['name', 'fullname', 'full name', 'member name', 'sabhyanu naam', 'naam'] },
@@ -451,7 +452,12 @@ export default function ExcelImportModal({ isOpen, onClose, onImportSuccess }) {
                       </td>
                       <td className="py-2 px-2.5 font-bold text-slate-900">{row.fullName || '-'}</td>
                       <td className="py-2 px-2.5 text-slate-700">{row.villageName || '-'}</td>
-                      <td className="py-2 px-2.5 font-mono text-slate-600">{row.mobileNumber || '-'}</td>
+                      <td className="py-2 px-2.5 font-mono text-slate-600">
+                        {row.mobileNumber || '-'}
+                        {row.mobileNumber !== undefined && row.mobileNumber !== null && String(row.mobileNumber).trim() !== '' && !isValidOptionalMobile(row.mobileNumber) && (
+                          <span className="ml-1.5 text-[10px] font-sans font-semibold text-amber-600">(not 10 digits)</span>
+                        )}
+                      </td>
                       <td className="py-2 px-2.5 text-slate-500">{row.dob ? String(row.dob) : '-'}</td>
                       <td className="py-2 px-2.5 text-slate-600">
                         {row.nomineeName ? `${row.nomineeName} (${row.nomineeRelation || 'Nominee'})` : '-'}

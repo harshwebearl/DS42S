@@ -4,6 +4,8 @@ import { fetchAllMembers } from '../utils/memberApi';
 import { CreditCard, Search, CheckCircle2, AlertCircle, Printer, RefreshCw, CheckSquare, Square, ShieldOff } from 'lucide-react';
 import Modal from '../components/common/Modal';
 import IfscInput from '../components/common/IfscInput';
+import MobileInput from '../components/common/MobileInput';
+import { isValidOptionalMobile, MOBILE_VALIDATION_ERROR } from '../utils/mobileValidation';
 import SinglePaymentReceipt from '../components/receipts/SinglePaymentReceipt';
 import Badge from '../components/common/Badge';
 
@@ -155,6 +157,10 @@ export default function SinglePayment() {
     }
     if (!amountRupees || Number(amountRupees) <= 0) {
       setErrorMsg('Payment amount must be greater than zero.');
+      return;
+    }
+    if (!isValidOptionalMobile(payerMobile)) {
+      setErrorMsg(MOBILE_VALIDATION_ERROR);
       return;
     }
     setErrorMsg('');
@@ -616,10 +622,9 @@ export default function SinglePayment() {
 
               <div>
                 <label className="block font-bold text-slate-700 mb-1">Payer Mobile</label>
-                <input
-                  type="tel"
+                <MobileInput
                   value={payerMobile}
-                  onChange={(e) => setPayerMobile(e.target.value)}
+                  onValueChange={setPayerMobile}
                   placeholder="10-digit mobile"
                   className="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono"
                 />

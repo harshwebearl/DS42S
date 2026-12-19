@@ -13,6 +13,8 @@ import {
 } from 'lucide-react';
 import Modal from '../components/common/Modal';
 import Badge from '../components/common/Badge';
+import MobileInput from '../components/common/MobileInput';
+import { isValidOptionalMobile, MOBILE_VALIDATION_ERROR } from '../utils/mobileValidation';
 
 export default function ClaimCheques() {
   const [claimCheques, setClaimCheques] = useState([]);
@@ -114,8 +116,12 @@ export default function ClaimCheques() {
   const handleHandoverSubmit = async (e) => {
     e.preventDefault();
     if (!handoverModalCheque) return;
-    setSubmitting(true);
     setModalError('');
+    if (!isValidOptionalMobile(handoverRecipientPhone)) {
+      setModalError(MOBILE_VALIDATION_ERROR);
+      return;
+    }
+    setSubmitting(true);
 
     try {
       const formData = new FormData();
@@ -435,11 +441,10 @@ export default function ClaimCheques() {
             </div>
             <div>
               <label className="block font-bold text-slate-700 mb-1">Recipient Contact</label>
-              <input
-                type="tel"
+              <MobileInput
                 value={handoverRecipientPhone}
-                onChange={(e) => setHandoverRecipientPhone(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-slate-300"
+                onValueChange={setHandoverRecipientPhone}
+                className="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono"
               />
             </div>
           </div>
