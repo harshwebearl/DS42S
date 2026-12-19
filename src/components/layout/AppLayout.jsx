@@ -7,7 +7,7 @@ export default function AppLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-slate-50 flex">
+    <div className="min-h-screen bg-slate-50 flex print:block print:bg-white">
       {/* Sidebar */}
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
@@ -19,7 +19,7 @@ export default function AppLayout() {
           <Outlet />
         </main>
 
-        <footer className="py-4 px-8 border-t border-slate-200 text-center text-xs text-slate-500 bg-white no-print">
+        <footer className="py-4 px-8 border-t border-slate-200 text-center text-xs text-slate-500 bg-white no-print print:hidden">
           © {new Date().getFullYear()} Shree Dashashremali 42 Gnati Suraksha Samiti — Financial CRM System (Director Edition)
         </footer>
       </div>

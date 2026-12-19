@@ -154,7 +154,7 @@ export default function MemberLedger() {
           </div>
 
           {/* Member & Balance Summary */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs print:break-inside-avoid">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs">
             <div>
               <span className="text-slate-500">Member Account:</span>
               <p className="font-bold text-slate-900 text-sm mt-0.5">{ledgerData.member?.fullName}</p>
@@ -182,10 +182,10 @@ export default function MemberLedger() {
 
           {/* Ledger Table */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2 print:break-after-avoid">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
               Verified Transaction Ledger
             </h3>
-            <div className="overflow-x-auto border border-slate-200 rounded-lg print:overflow-visible">
+            <div className="overflow-x-auto border border-slate-200 rounded-lg">
               <table className="w-full text-left text-xs">
                 <thead className="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
                   <tr>
@@ -233,10 +233,10 @@ export default function MemberLedger() {
 
           {/* Payment Realization Audit Trail */}
           <div className="pt-2">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2 print:break-after-avoid">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
               Payment Transactions & Cheque Realization Trail
             </h4>
-            <div className="overflow-x-auto border border-slate-200 rounded-lg print:overflow-visible">
+            <div className="overflow-x-auto border border-slate-200 rounded-lg">
               <table className="w-full text-left text-xs">
                 <thead className="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
                   <tr>
@@ -275,7 +275,7 @@ export default function MemberLedger() {
           </div>
 
           {/* Footer Signatures */}
-          <div className="pt-8 flex justify-between items-end text-xs print:break-inside-avoid">
+          <div className="pt-8 flex justify-between items-end text-xs">
             <div>
               <p className="text-[10px] text-slate-400">Official Computerized Statement.</p>
               <p className="text-[10px] text-slate-400">Generated on {new Date().toLocaleDateString()}</p>

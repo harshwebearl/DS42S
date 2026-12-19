@@ -1,8 +1,25 @@
 @import "tailwindcss";
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
-    @apply bg-slate-50 text-slate-900 font-sans antialiased;
+    @apply bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900;
+  }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
+  input,
+  select,
+  textarea {
+    @apply transition-colors duration-150;
   }
 
   /* Hide native number input up/down spinner arrows across browsers */
@@ -18,9 +35,31 @@
   }
 }
 
+/* Subtle custom scrollbars for tables and sidebars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.65);
+}
+
 @media print {
   @page {
     margin: 10mm;
+  }
+  @page {
+    margin: 12mm;
   }
   body {
     background: white !important;
@@ -33,6 +72,20 @@
   }
   .print-only {
     display: block !important;
+  }
+  #printable-ledger .overflow-x-auto,
+  #printable-report .overflow-x-auto {
+    overflow: visible !important;
+  }
+  #printable-ledger h3,
+  #printable-ledger h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  #printable-ledger tr,
+  #printable-ledger > div:last-child {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
 
