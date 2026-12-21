@@ -56,16 +56,22 @@
 
 @media print {
   @page {
-    margin: 10mm;
-  }
-  @page {
     margin: 12mm;
   }
+  html,
   body {
     background: white !important;
     color: black !important;
+    overflow: visible !important;
+    min-height: 0 !important;
+    height: auto !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+  #root,
+  #root > div {
+    min-height: 0 !important;
+    height: auto !important;
   }
   .no-print {
     display: none !important;
@@ -74,18 +80,28 @@
     display: block !important;
   }
   #printable-ledger .overflow-x-auto,
-  #printable-report .overflow-x-auto {
+  #printable-report .overflow-x-auto,
+  #printable-bulk-receipt .overflow-x-auto,
+  #printable-receipt .overflow-x-auto {
     overflow: visible !important;
   }
   #printable-ledger h3,
-  #printable-ledger h4 {
+  #printable-ledger h4,
+  #printable-bulk-receipt h4 {
     break-after: avoid;
     page-break-after: avoid;
   }
   #printable-ledger tr,
-  #printable-ledger > div:last-child {
+  #printable-ledger > div:last-child,
+  #printable-bulk-receipt tr,
+  #printable-bulk-receipt > div:last-child,
+  #printable-receipt > div:last-child {
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+  body:has(#printable-bulk-receipt) #root main > * > *:not(:has(#printable-bulk-receipt)),
+  body:has(#printable-receipt) #root main > * > *:not(:has(#printable-receipt)) {
+    display: none !important;
   }
 }
 

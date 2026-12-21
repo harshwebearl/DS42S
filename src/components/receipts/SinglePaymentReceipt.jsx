@@ -72,7 +72,7 @@ export default function SinglePaymentReceipt({ receipt, onClose }) {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 print:space-y-0">
       {/* Printable Area */}
       <div id="printable-receipt" className="p-6 bg-white border border-slate-200 rounded-xl shadow-xs print:border-none print:shadow-none print:p-0">
         {/* Receipt Header */}
@@ -168,7 +168,7 @@ export default function SinglePaymentReceipt({ receipt, onClose }) {
         </div>
 
         {/* Signature Box */}
-        <div className="mt-8 pt-6 flex justify-between items-end text-xs">
+        <div className="mt-8 pt-6 flex justify-between items-end text-xs print:mt-5 print:pt-3">
           <div>
             <p className="text-[10px] text-slate-400">Computer generated receipt.</p>
             <p className="text-[10px] text-slate-400">Valid subject to realization of cheque.</p>

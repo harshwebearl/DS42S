@@ -122,7 +122,7 @@ export default function BulkPaymentReceipt({ receipt, onClose }) {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 print:space-y-0">
       {/* Printable Master Receipt */}
       <div id="printable-bulk-receipt" className="p-6 bg-white border border-slate-200 rounded-xl shadow-xs print:border-none print:shadow-none print:p-0">
         {/* Receipt Header */}
@@ -134,7 +134,7 @@ export default function BulkPaymentReceipt({ receipt, onClose }) {
         </div>
 
         {/* Master Transaction Information */}
-        <div className="grid grid-cols-2 gap-4 my-4 py-2 border-b border-slate-100 text-xs">
+        <div className="grid grid-cols-2 gap-4 my-4 py-2 border-b border-slate-100 text-xs print:my-2 print:py-1.5">
           <div>
             <span className="text-slate-500">Master Bulk Transaction ID:</span>
             <p className="font-bold text-slate-900 text-sm">{receipt.transactionId}</p>
@@ -146,7 +146,7 @@ export default function BulkPaymentReceipt({ receipt, onClose }) {
         </div>
 
         {/* Payer Particulars */}
-        <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs grid grid-cols-2 gap-3 mb-4">
+        <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs grid grid-cols-2 gap-3 mb-4 print:p-3 print:gap-2 print:mb-3">
           <div>
             <span className="text-slate-500">Payer Name:</span>
             <p className="font-bold text-slate-900">{receipt.payerName}</p>
@@ -180,7 +180,7 @@ export default function BulkPaymentReceipt({ receipt, onClose }) {
         </div>
 
         {/* Member Allocations Table */}
-        <div className="mb-6">
+        <div className="mb-6 print:mb-3">
           <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2">
             Member-Wise Payment Distribution ({allocations.length} Members)
           </h4>
@@ -263,7 +263,7 @@ export default function BulkPaymentReceipt({ receipt, onClose }) {
         </div>
 
         {/* Signature Box */}
-        <div className="mt-8 pt-6 flex justify-between items-end text-xs">
+        <div className="mt-8 pt-6 flex justify-between items-end text-xs print:mt-4 print:pt-3">
           <div>
             <p className="text-[10px] text-slate-400">Master Bulk Payment Distribution Voucher.</p>
             <p className="text-[10px] text-slate-400">Maintained under Shree Dashashremali Gnati Suraksha Samiti rules.</p>
