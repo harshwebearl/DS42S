@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useDialog } from '../context/DialogContext';
+import EmailInput from '../components/common/EmailInput';
 import {
   Shield,
   ShieldCheck,
@@ -246,11 +247,10 @@ export default function Login() {
                       <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                         <Mail className="h-4 w-4" />
                       </div>
-                      <input
-                        type="email"
+                      <EmailInput
                         required
                         value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        onValueChange={setEmail}
                         className="block w-full pl-10 pr-3.5 py-3 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 bg-slate-50/60 font-medium text-slate-900 placeholder:text-slate-400 transition"
                         placeholder="director@ds24g.org"
                         autoComplete="email"
@@ -395,11 +395,10 @@ export default function Login() {
                         <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                           <Mail className="h-4 w-4" />
                         </div>
-                        <input
-                          type="email"
+                        <EmailInput
                           required
                           value={forgotEmail}
-                          onChange={(e) => setForgotEmail(e.target.value)}
+                          onValueChange={setForgotEmail}
                           placeholder="director@ds24g.org"
                           className="block w-full pl-10 pr-3.5 py-2.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-600 font-medium"
                         />
