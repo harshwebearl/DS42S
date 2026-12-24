@@ -428,9 +428,13 @@ export default function Villages() {
               <button
                 onClick={() => {
                   if (selectedIds.length === 1) {
-                    navigate(`/members?villageId=${selectedIds[0]}`);
+                    navigate(`/members?villageId=${selectedIds[0]}`, {
+                      state: { preloadedVillages: villages }
+                    });
                   } else {
-                    navigate(`/members?villageIds=${selectedIds.join(',')}`);
+                    navigate(`/members?villageIds=${selectedIds.join(',')}`, {
+                      state: { preloadedVillages: villages }
+                    });
                   }
                 }}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-indigo-300 text-indigo-700 hover:bg-indigo-50 text-xs font-bold shadow-2xs transition cursor-pointer"
@@ -559,7 +563,9 @@ export default function Villages() {
                       <td className="py-3 px-4 text-slate-600">{v.district}</td>
                       <td className="py-3 px-4 text-center">
                         <button
-                          onClick={() => navigate(`/members?villageId=${v._id}`)}
+                          onClick={() => navigate(`/members?villageId=${v._id}`, {
+                            state: { preloadedVillages: villages }
+                          })}
                           title={`Click to view ${v.memberCount || 0} member(s) of ${v.name}`}
                           className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 hover:border-indigo-300 transition"
                         >

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import api, { API_URL } from '../api/axiosClient';
 import {
   Users,
@@ -40,8 +40,13 @@ import { useDialog } from '../context/DialogContext';
 
 export default function Members() {
   const { showAlert, showConfirm } = useDialog();
+  const location = useLocation();
+  const preloadedVillages = Array.isArray(location.state?.preloadedVillages)
+    ? location.state.preloadedVillages
+    : [];
   const [members, setMembers] = useState([]);
-  const [villages, setVillages] = useState([]);
+  const [villages, setVillages] = useState(preloadedVillages);
+  const [villagesLoading, setVillagesLoading] = useState(preloadedVillages.length === 0);
   const [loading, setLoading] = useState(true);
   const [isImportModalOpen, setIsImportModalOpen] = useState(false);
 
@@ -159,6 +164,8 @@ export default function Members() {
       setVillages(res.data.villages || []);
     } catch (err) {
       console.error(err);
+    } finally {
+      setVillagesLoading(false);
     }
   };
 
@@ -661,25 +668,31 @@ export default function Members() {
               <span>Selected Villages ({selectedVillages.length}):</span>
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
-              {selectedVillages.map((id) => {
-                const v = villages.find((x) => x._id === id);
-                return (
-                  <span
-                    key={id}
-                    className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-white text-indigo-700 border border-indigo-300 shadow-2xs"
-                  >
-                    <span>{v ? v.name : id}</span>
-                    <button
-                      type="button"
-                      onClick={() => handleToggleVillage(id)}
-                      className="hover:bg-indigo-100 rounded-full p-0.5 transition text-slate-400 hover:text-indigo-800 cursor-pointer"
-                      title={`Remove ${v?.name || ''}`}
+              {villagesLoading && villages.length === 0 ? (
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white text-slate-500 border border-indigo-200">
+                  Loading selected villages...
+                </span>
+              ) : (
+                selectedVillages.map((id) => {
+                  const v = villages.find((x) => x._id === id);
+                  return (
+                    <span
+                      key={id}
+                      className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-white text-indigo-700 border border-indigo-300 shadow-2xs"
                     >
-                      <X className="h-3 w-3" />
-                    </button>
-                  </span>
-                );
-              })}
+                      <span>{v ? v.name : 'Unknown Village'}</span>
+                      <button
+                        type="button"
+                        onClick={() => handleToggleVillage(id)}
+                        className="hover:bg-indigo-100 rounded-full p-0.5 transition text-slate-400 hover:text-indigo-800 cursor-pointer"
+                        title={`Remove ${v?.name || 'village'}`}
+                      >
+                        <X className="h-3 w-3" />
+                      </button>
+                    </span>
+                  );
+                })
+              )}
             </div>
           </div>
           <button
